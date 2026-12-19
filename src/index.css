@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #073650;
+  --color-interactive-blue: #2782AA;
+  --color-interactive-blue-ink: #1B6485;
+  --color-soft-blue-surface: #E8F2F8;
+  --color-sovereign-gold: #D99B16;
+  --color-sovereign-gold-soft: #FEF3C7;
+  --color-sovereign-gold-ink: #78350F;
+  --color-airworthy-emerald: #059669;
+  --color-airworthy-emerald-soft: #D1FAE5;
+  --color-airworthy-emerald-ink: #065F46;
+  --color-advisory-amber: #D97706;
+  --color-advisory-amber-soft: #FEF3C7;
+  --color-advisory-amber-ink: #92400E;
+  --color-urgent-orange: #EA580C;
+  --color-urgent-orange-soft: #FFEDD5;
+  --color-urgent-orange-ink: #9A3412;
+  --color-dispatch-crimson: #DC2626;
+  --color-dispatch-crimson-soft: #FEE2E2;
+  --color-dispatch-crimson-ink: #991B1B;
+
+  --color-light-primary: #073650;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0F4666;
+  --color-light-on-primary-container: #E8F2F8;
+  --color-light-secondary: #1B6485;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-background: #F0F2F3;
+  --color-light-on-background: #17272F;
+  --color-light-surface: #F0F2F3;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8F9FA;
+  --color-light-surface-container: #EDF1F3;
+  --color-light-surface-container-high: #E8F2F8;
+  --color-light-surface-container-highest: #DCE6EC;
+  --color-light-on-surface: #17272F;
+  --color-light-on-surface-variant: #526068;
+  --color-light-outline: #76848C;
+  --color-light-outline-variant: #E1E6E9;
+  --color-light-on-error: #FFFFFF;
+
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-headline: "Manrope", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-soft-blue-surface);
+    color: var(--color-brand-navy);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dimensional Folder Treatment */
+.folder-card {
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.folder-card:hover {
+  transform: translateY(-2px);
+}
+
+.folder-tab {
+  position: relative;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 16px;
+}
+
+/* Controlled Studio Stage Surface */
+.studio-stage {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F4F6F7 58%, #E9ECEE 100%);
+}
+
+.aircraft-parallax {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.tree-line {
+  stroke-dasharray: 5 4;
+  animation: treeFlow 2.6s linear infinite;
+}
+
+@keyframes treeFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-line {
+    animation: none;
+  }
+  .aircraft-parallax,
+  .folder-card {
+    transition: none;
+  }
+  .animate-toast-in {
+    animation: none;
+  }
+}

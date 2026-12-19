@@ -1,0 +1,6 @@
+{
+  "name": "JETSTREAM — Aviation Command Environment",
+  "description": "Immersive global aviation operations command environment linking ICAO frameworks, CAAs, airlines, training organisations, maintenance, and regulatory knowledge libraries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
